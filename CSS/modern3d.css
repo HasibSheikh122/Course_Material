@@ -1,0 +1,56 @@
+:root {
+    --neon-color: #0ff;
+    --holographic-gradient: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.neon-title {
+    text-shadow: 0 0 10px var(--neon-color),
+                 0 0 20px var(--neon-color),
+                 0 0 30px var(--neon-color);
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+.project-card {
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    perspective: 1000px;
+}
+
+.project-card:hover {
+    transform: rotateY(180deg);
+}
+
+.project-front, .project-back {
+    backface-visibility: hidden;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.project-back {
+    transform: rotateY(180deg);
+}
+
+.btn-holographic {
+    background: var(--holographic-gradient);
+    animation: holographic 3s infinite;
+}
+
+@keyframes neon-pulse {
+    from { opacity: 0.8; }
+    to { opacity: 1; }
+}
+
+@keyframes holographic {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
